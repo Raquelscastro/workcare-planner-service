@@ -16,7 +16,7 @@ def open_pool() -> None:
         dbname=settings.DB_NAME,
         user=settings.DB_USER,
         password=settings.DB_PASSWORD,
-        cursor_factory=settings.RealDictCursor
+        cursor_factory=RealDictCursor
     )
 def close_pool() -> None:
     if pool is not None:
