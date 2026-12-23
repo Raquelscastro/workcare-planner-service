@@ -1,17 +1,17 @@
-PUBLIC_COLUMNS = ["id", "clinic_id", "name", "email","role", "is_active"]
+PUBLIC_COLUMNS = ("id", "clinic_id", "name", "email","role", "is_active")
 PUBLIC_SQL = ", ".join(PUBLIC_COLUMNS)
-AUTH_COLUMNS = f"{PUBLIC_COLUMNS}, password_hash"
+AUTH_SQL = f"{PUBLIC_COLUMNS}, password_hash"
 
 
-class EmployeeRepository:
+class EmployeesRepository:
     def __init__(self, conn):
         self.conn = conn    
 
     def get_by_email(self, email: str) -> dict | None:
         sql = f"""
-                SELECT {AUTH_COLUMNS} 
+                SELECT {AUTH_SQL} 
                 FROM employees 
-                WHERE email = %s"
+                WHERE email = %s
         """
         with self.conn.cursor() as cur:
             cur.execute(sql, (email,))
@@ -19,9 +19,9 @@ class EmployeeRepository:
 
     def get_by_id(self, employee_id: int) -> dict | None:
         sql = f"""
-                SELECT {PUBLIC_COLUMNS} 
+                SELECT {PUBLIC_SQL} 
                 FROM employees 
-                WHERE id = %s"
+                WHERE id = %s
         """
         with self.conn.cursor() as cur:
             cur.execute(sql, (employee_id,))
